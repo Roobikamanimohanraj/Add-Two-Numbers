@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding Two Numbers Using JavaScript</title>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #00c9a7, #ff61d2);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+}
+
+/* 🌈 Outside rainbow title */
+.outer-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff);
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowMove 5s linear infinite;
+}
+
+@keyframes rainbowMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Container box */
+.container {
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 35px 40px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.container:hover { transform: scale(1.02); }
+
+/* Inside title */
+.page-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    color: #3a07b3ff;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff;
+    animation: neonPulse 1.5s infinite alternate, neonFlicker 2s infinite;
+}
+@keyframes neonPulse {
+    0% { text-shadow: 0 0 10px #ff00ff; }
+    50% { text-shadow: 0 0 20px #ff66ff; }
+    100% { text-shadow: 0 0 10px #ff00ff; }
+}
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.8; }
+}
+
+/* Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    text-align: center;
+    color: #222;
+    background: rgba(255,255,255,0.85);
+    transition: all 0.3s ease;
+}
+input[type="text"]:hover {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 8px rgba(255, 97, 210, 0.5);
+}
+input[type="text"]:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(0, 201, 167, 0.7);
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+button {
+    flex: 1;
+    margin: 5px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+button[type="button"].add-btn {
+    background: linear-gradient(45deg, #38ef7d, #11998e);
+}
+button.add-btn:hover {
+    background: linear-gradient(45deg, #32d170, #0f8b81);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(56, 239, 125, 0.7);
+}
+.reset-btn {
+    background: linear-gradient(45deg, #f857a6, #ff5858);
+}
+.reset-btn:hover {
+    background: linear-gradient(45deg, #e74994, #ff3d3d);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 88, 88, 0.7);
+}
+
+.error {
+    margin-top: 15px;
+    color: #ffbaba;
+    font-weight: bold;
+    background: rgba(255, 80, 80, 0.3);
+    border-radius: 10px;
+    padding: 8px;
+}
+.result {
+    margin-top: 20px;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 20px;
+    background: #ec186aff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 0 15px #32d170;
+}
+
+#msg1 {
+    color: #ffdede;
+    font-size: 14px;
+    display: none;
+}
+
+.description {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #e6f7ff;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .outer-title { font-size: 22px; }
+    .page-title { font-size: 26px; }
+    .container { padding: 25px 25px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Outside rainbow title -->
+<div class="outer-title">Adding Two Numbers Using JavaScript</div>
+
+<div class="container">
+    <div class="page-title">Add Two Numbers</div>
+
+    <form id="addForm">
+        <input type="text" id="num1" placeholder="Enter first number" maxlength="3">
+        <div id="msg1">⚠️ Please fill this field first.</div>
+        <input type="text" id="num2" placeholder="Enter second number" maxlength="3">
+
+        <div class="btn-group">
+            <button type="button" class="add-btn" id="addBtn">Add</button>
+            <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+    </form>
+
+    <div id="messageArea"></div>
+</div>
+
+<div class="description">
+💡 <strong>Tip:</strong> This simple calculator adds two 3-digit numbers and shows the result instantly!
+</div>
+
+<script>
+// Allow only digits
+document.querySelectorAll('input[type="text"]').forEach(input => {
+    input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+    });
+});
+
+// Enter = next input | Shift = previous input
+document.querySelectorAll('input[type="text"]').forEach(input => {
+    input.addEventListener('keydown', function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            if (input.value.trim() === "") { input.focus(); return; }
+
+            let next = input.nextElementSibling;
+            while (next && next.tagName !== "INPUT") next = next.nextElementSibling;
+            if (next) next.focus();
+            else document.getElementById("addBtn").click();
+        }
+
+        // Move up on Shift press
+        if (e.key === "Shift") {
+            e.preventDefault();
+            let prev = input.previousElementSibling;
+            while (prev && prev.tagName !== "INPUT") prev = prev.previousElementSibling;
+            if (prev) prev.focus();
+        }
+    });
+});
+
+// Prevent skipping first field
+document.getElementById("num2").addEventListener("focus", function() {
+    const num1 = document.getElementById("num1").value.trim();
+    const msg1 = document.getElementById("msg1");
+    if (num1 === "") {
+        msg1.style.display = "block";
+        document.getElementById("num1").focus();
+    } else {
+        msg1.style.display = "none";
+    }
+});
+
+// Add button
+document.getElementById("addBtn").addEventListener("click", function() {
+    const num1 = document.getElementById("num1").value.trim();
+    const num2 = document.getElementById("num2").value.trim();
+    const messageArea = document.getElementById("messageArea");
+
+    messageArea.innerHTML = "";
+
+    if (num1 === "" || num2 === "") {
+        messageArea.innerHTML = "<div class='error'>⚠️ All fields are required.</div>";
+    } else if (isNaN(num1) || isNaN(num2)) {
+        messageArea.innerHTML = "<div class='error'>⚠️ Please enter only numbers.</div>";
+    } else if (num1.length > 3 || num2.length > 3) {
+        messageArea.innerHTML = "<div class='error'>⚠️ Only 3-digit numbers are allowed.</div>";
+    } else {
+        const result = parseInt(num1) + parseInt(num2);
+        messageArea.innerHTML = `<div class='result'>✅ Result: ${result}</div>`;
+    }
+});
+
+// Reset button
+document.getElementById("resetBtn").addEventListener("click", function() {
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("msg1").style.display = "none";
+    document.getElementById("messageArea").innerHTML = "";
+    document.getElementById("num1").focus();
+});
+</script>
+</body>
+</html>
